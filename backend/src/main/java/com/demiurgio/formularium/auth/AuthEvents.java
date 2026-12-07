@@ -36,6 +36,8 @@ class AuthEvents {
     static final String PASSKEY_LOGIN_STARTED = "passkey_login_started";
     /** An administrator did something to this account (a recovery step, or moderator rights). Recorded without the administrator's address: that is in admin_actions. */
     static final String ADMIN_ACTION = "admin_action";
+    /** Feedback sent with the floating button; counted per account and per address so it cannot fill the inbox. */
+    static final String FEEDBACK_SENT = "feedback_sent";
     /** A sign-in from a browser the account had not been seen on before (recorded whether or not the alert email was sent, which is capped per day). */
     static final String NEW_DEVICE_SIGN_IN = "new_device_sign_in";
     /** Password sign-in was switched off or on for an account (switched on again by the member, or by a password reset). */

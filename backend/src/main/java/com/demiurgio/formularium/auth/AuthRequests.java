@@ -54,6 +54,12 @@ public final class AuthRequests {
             @NotBlank @Size(min = 3, max = 300, message = "must be between 3 and 300 characters") String reason,
             @Size(max = 72) String password) { }
 
+    /** Quick feedback: bug, feature or general, a message, and the page it was sent from. */
+    public record Feedback(
+            @NotBlank @Size(max = 20) String type,
+            @NotBlank @Size(max = 5000, message = "must be at most 5000 characters") String message,
+            @Size(max = 300) String page) { }
+
     public record Google(@NotBlank @Size(max = 4096) String idToken) { }
 
     /** The second step of signing in: the one-time token from the first step, and a code from the app (or a recovery code). */

@@ -23,6 +23,7 @@ import CommunityFeed from './pages/CommunityFeed';
 import PostDetail from './pages/PostDetail';
 import ModerationPage from './pages/ModerationPage';
 import AdminPage from './pages/AdminPage';
+import FeedbackWidget from './components/FeedbackWidget';
 import BlogPage from './pages/BlogPage';
 import BlogArticlePage from './pages/BlogArticlePage';
 import LearnHubPage from './pages/LearnHubPage';
@@ -78,6 +79,7 @@ function App() {
               <Route path="/community/:id" element={<PostDetail />} />
             </Route>
           </Routes>
+          <FeedbackWidget />
         </BrowserRouter>
         </DialogProvider>
       </SettingsProvider>

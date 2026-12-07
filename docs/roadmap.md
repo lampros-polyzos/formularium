@@ -16,6 +16,7 @@
 - Secret-leak protection: a pre-commit check that blocks staged secrets
 - Screenshots and a demo GIF in the README
 - Docker image for the backend, Render and Vercel configuration, and a step-by-step [deploy guide](deploy.md)
+- **Quick feedback button**: a floating button for signed-in people (demo guests included) sends a bug, idea or general note to the operators' inbox through the same mail service as the account emails, limited to 5 an hour per person
 - **Main flows checked in a real browser (Firefox)**: sign up, make a formula, make a batch, by hand
 - **Change password while signed in**: needs the current password, signs out every other device but keeps this one, and emails a notice
 - **Admin tool**: administrators (rows added by hand) look a member up, give or take away moderator rights, and do the recovery steps that needed SQL (switch off two-step verification, remove passkeys, switch password sign-in back on, sign out every device); each needs the administrator's password and a reason, is audited and emailed to the member ([ADR 0017](decisions/0017-an-admin-tool-for-recovery-and-moderators.md))
