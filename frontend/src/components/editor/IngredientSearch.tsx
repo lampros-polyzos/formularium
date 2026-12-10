@@ -6,9 +6,12 @@ interface IngredientSearchProps {
     isSearching: boolean;
     results: DatabaseIngredient[];
     onAdd: (ingredient: DatabaseIngredient) => void;
+    /** An ingredient that is not in the library: opens the form, with what was typed as its name */
+    onCreate: (name: string) => void;
 }
 
-export default function IngredientSearch({ searchTerm, onSearchTermChange, isSearching, results, onAdd }: IngredientSearchProps) {
+export default function IngredientSearch({ searchTerm, onSearchTermChange, isSearching, results, onAdd, onCreate }: IngredientSearchProps) {
+    const typed = searchTerm.trim();
     return (
         <div className="relative" data-tour="search">
             <div className="bg-white p-3 rounded-lg border border-[#c1d1b9] shadow-sm flex items-center gap-3">
@@ -23,10 +26,14 @@ export default function IngredientSearch({ searchTerm, onSearchTermChange, isSea
                     className="w-full bg-transparent text-sm outline-none text-gray-700"
                 />
                 {isSearching && <span className="text-xs text-gray-400">Searching...</span>}
+                <button type="button" onClick={() => onCreate(typed)} aria-label="Custom ingredient" title="Add an ingredient that is not in the library"
+                    className="shrink-0 text-xs font-semibold text-[#2c4c3b] border border-[#c1d1b9] rounded-md px-2 py-1 hover:bg-[#f3f5f2]">
+                    + Custom
+                </button>
             </div>
 
             {/* Dropdown Results */}
-            {results.length > 0 && (
+            {typed && (
                 <ul className="absolute top-full left-0 right-0 bg-white border border-[#c1d1b9] mt-1 rounded-lg shadow-xl max-h-60 overflow-y-auto z-20">
                     {results.map((ingredient) => (
                         <li
@@ -38,6 +45,11 @@ export default function IngredientSearch({ searchTerm, onSearchTermChange, isSea
                             <span className="text-xs text-gray-500">{ingredient.inci_name} • {ingredient.function}</span>
                         </li>
                     ))}
+                    <li className="border-t border-gray-100">
+                        <button type="button" onClick={() => onCreate(typed)} className="w-full text-left px-4 py-3 text-sm font-semibold text-[#2c4c3b] hover:bg-[#f3f5f2]">
+                            + Add “{typed}” as a custom ingredient
+                        </button>
+                    </li>
                 </ul>
             )}
         </div>

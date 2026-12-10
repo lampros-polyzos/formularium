@@ -43,6 +43,7 @@ import { EDITOR_TOUR_STEPS } from '../components/editorTourSteps';
 import BalancePreviewModal from '../components/BalancePreviewModal';
 import IngredientDetailsModal from '../components/editor/IngredientDetailsModal';
 import IngredientSearch from '../components/editor/IngredientSearch';
+import CustomIngredientModal from '../components/editor/CustomIngredientModal';
 import StashCheckSummary from '../components/editor/StashCheckSummary';
 import PhasesPanel from '../components/editor/PhasesPanel';
 import FavoritesMenu from '../components/editor/FavoritesMenu';
@@ -102,6 +103,8 @@ const FormulationEditor = () => {
     // Search and Ingredients State
     const [searchTerm, setSearchTerm] = useState('');
     const [foundIngredients, setSearchResults] = useState<DatabaseIngredient[]>([]);
+    // The name for a custom ingredient being typed in (null: the form is closed)
+    const [customName, setCustomName] = useState<string | null>(null);
     const [isSearching, setIsSearching] = useState(false);
     const [formulaIngredients, setFormulaIngredients] = useState<FormulaIngredient[]>([]);
     const [selectedIngredient, setSelectedIngredient] = useState<DatabaseIngredient | null>(null);
@@ -883,7 +886,15 @@ const FormulationEditor = () => {
                         isSearching={isSearching}
                         results={searchTerm.trim() ? foundIngredients : NO_RESULTS}
                         onAdd={handleAddIngredient}
+                        onCreate={setCustomName}
                     />
+                    {customName !== null && (
+                        <CustomIngredientModal
+                            initialName={customName}
+                            onClose={() => setCustomName(null)}
+                            onCreated={ingredient => { setCustomName(null); handleAddIngredient(ingredient); }}
+                        />
+                    )}
 
                     {formulaIngredients.length > 0 && isStashLoaded && (
                         <StashCheckSummary
